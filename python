@@ -1,0 +1,26 @@
+import requests
+import json
+
+def send_scam_alert_sms(recipient_number, message_body):
+    api_url = "YOUR_API_ENDPOINT"
+    headers = {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer YOUR_API_KEY'
+    }
+    payload = {
+        'to': recipient_number,
+        'from': 'YOUR_SENDER_ID',
+        'body': message_body
+    }
+
+    try:
+        response = requests.post(api_url, headers=headers, data=json.dumps(payload))
+        response.raise_for_status()
+        print(f"SMS alert sent successfully to {recipient_number}: {response.json()}")
+    except requests.exceptions.RequestException as e:
+        print(f"An error occurred while sending SMS: {e}")
+
+is_scam = True 
+if is_scam:
+    alert_message = "SCAM ALERT: A potentially fraudulent message was detected."
+    send_scam_alert_sms("+1234567890", alert_message)
